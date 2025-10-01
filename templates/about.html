@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang - Breach Checker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="about-header">
+        <h1>Tentang BreachChecker</h1>
+        <p>Melindungi privasi Anda dengan teknologi yang transparan</p>
+    </div>
+
+    <div class="about-content">
+        <section class="mission">
+            <h2>🎯 Misi Kami</h2>
+            <p>BreachChecker hadir untuk membantu masyarakat Indonesia melindungi diri dari dampak kebocoran data. Kami percaya bahwa setiap orang berhak mengetahui apakah data pribadinya telah terekspos dan mendapatkan panduan untuk melindungi diri.</p>
+        </section>
+
+        <section class="how-it-works">
+            <h2>🔧 Cara Kerja Sistem</h2>
+            <div class="work-steps">
+                <div class="step">
+                    <h3>1. Input Data</h3>
+                    <p>Anda memasukkan email atau nomor HP yang ingin dicek</p>
+                </div>
+                <div class="step">
+                    <h3>2. Hashing</h3>
+                    <p>Sistem mengonversi data menjadi kode hash SHA256 yang aman</p>
+                </div>
+                <div class="step">
+                    <h3>3. Pencarian</h3>
+                    <p>Hash dicocokkan dengan database kebocoran yang sudah di-hash</p>
+                </div>
+                <div class="step">
+                    <h3>4. Hasil</h3>
+                    <p>Anda mendapatkan laporan status keamanan data</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy">
+            <h2>🛡️ Komitmen Privasi</h2>
+            <p>Kami <strong>tidak pernah menyimpan data asli</strong> Anda. Sistem hanya bekerja dengan data yang sudah di-hash, sehingga bahkan kami pun tidak tahu data apa yang Anda cek.</p>
+            
+            <div class="privacy-features">
+                <div class="feature">
+                    <h3>No Data Storage</h3>
+                    <p>Tidak menyimpan data asli pengguna</p>
+                </div>
+                <div class="feature">
+                    <h3>SHA256 Hashing</h3>
+                    <p>Data diubah menjadi hash yang tidak bisa dibalik</p>
+                </div>
+                <div class="feature">
+                    <h3>Rate Limiting</h3>
+                    <p>Mencegah penyalahgunaan sistem</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="disclaimer">
+            <h2>📝 Disclaimer</h2>
+            <p>Hasil pengecekan berdasarkan database kebocoran data yang tersedia secara publik. Tidak ada sistem yang 100% akurat, oleh karena itu hasil ini harus dianggap sebagai panduan dan bukan jaminan mutlak.</p>
+        </section>
+    </div>
+</div>
+{% endblock %}

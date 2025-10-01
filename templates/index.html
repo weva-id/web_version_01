@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Cek Data Bocor - Breach Checker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <h1>Cek Data Anda Sudah Bocor atau Belum</h1>
+        <p>Masukkan email atau nomor HP untuk mengecek apakah data Anda muncul dalam kebocoran data yang diketahui</p>
+    </div>
+
+    <div class="check-form">
+        <form id="breachCheckForm" action="{{ url_for('check_breach') }}" method="POST">
+            <div class="input-group">
+                <input type="text" id="input_data" name="input_data" 
+                       placeholder="Masukkan email atau nomor HP" required>
+                <button type="submit" id="checkButton">Cek Sekarang</button>
+            </div>
+        </form>
+        
+        <div id="loading" class="loading hidden">
+            <p>🔍 Sedang memindai database...</p>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2>Mengapa Perlu Cek?</h2>
+        <div class="info-cards">
+            <div class="card">
+                <h3>📧 Email Bocor</h3>
+                <p>Bisa digunakan untuk spam, phishing, dan penipuan</p>
+            </div>
+            <div class="card">
+                <h3>📱 Nomor HP Bocor</h3>
+                <p>Risiko telepon penipuan, SMS spam, dan social engineering</p>
+            </div>
+            <div class="card">
+                <h3>🔐 Password Kompromi</h3>
+                <p>Akun online Anda bisa diretas jika menggunakan password yang sama</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Cek - Breach Checker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="result-header">
+        <a href="{{ url_for('home') }}" class="back-link">← Kembali</a>
+        <h1>Hasil Pengecekan</h1>
+    </div>
+
+    <div class="result-card {% if results %}leaked{% else %}safe{% endif %}">
+        {% if results %}
+        <div class="result-icon">⚠️</div>
+        <h2>Data Terdeteksi Bocor</h2>
+        <p>Data Anda ditemukan dalam {{ results|length }} kebocoran data</p>
+        
+        <div class="leak-details">
+            {% for result in results %}
+            <div class="leak-item">
+                <h3>{{ result.source|replace('_', ' ')|title }}</h3>
+                <p><strong>Tanggal:</strong> {{ result.data.get('leak_date', 'Tidak diketahui') }}</p>
+                <p><strong>Jenis Data:</strong> {{ result.data.get('data_type', 'Email/Telepon') }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="recommendations">
+            <h3>🚨 Yang Harus Dilakukan:</h3>
+            <ul>
+                <li>Segera ganti password akun yang terkait</li>
+                <li>Aktifkan verifikasi 2 langkah (2FA)</li>
+                <li>Waspada penipuan phishing dan telepon mencurigakan</li>
+                <li>Gunakan password yang unik untuk setiap akun</li>
+            </ul>
+        </div>
+        {% else %}
+        <div class="result-icon">✅</div>
+        <h2>Data Aman</h2>
+        <p>Email/nomor HP Anda tidak ditemukan dalam database kebocoran kami</p>
+        
+        <div class="recommendations">
+            <h3>💡 Tips Menjaga Keamanan:</h3>
+            <ul>
+                <li>Gunakan password yang kuat dan unik</li>
+                <li>Aktifkan 2FA di semua akun penting</li>
+                <li>Hati-hati dengan link dan attachment mencurigakan</li>
+                <li>Update software dan aplikasi secara berkala</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="action-buttons">
+        <a href="{{ url_for('home') }}" class="btn-primary">Cek Data Lain</a>
+    </div>
+</div>
+{% endblock %}
